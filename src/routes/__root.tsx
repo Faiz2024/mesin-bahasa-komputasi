@@ -96,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -127,12 +127,12 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="min-h-screen flex flex-col">
-        <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
+        <header className="sticky top-0 z-10 border-b border-border/60 bg-background/70 backdrop-blur-xl">
           <div className="mx-auto max-w-4xl px-5 py-3 flex items-center gap-4 overflow-x-auto">
-            <Link to="/" className="font-display font-semibold text-primary whitespace-nowrap">TBO<span className="text-accent">.</span></Link>
-            <nav className="flex gap-1 text-sm">
+            <Link to="/" className="font-display font-bold whitespace-nowrap"><span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-primary text-primary-foreground text-sm">TB</span></Link>
+            <nav className="flex gap-1 rounded-full border border-border bg-paper/70 p-1 text-sm">
               {topics.map((t) => (
-                <Link key={t.to} to={t.to} className="px-2 py-1 rounded whitespace-nowrap text-muted-foreground hover:text-primary" activeProps={{ className: "px-2 py-1 rounded whitespace-nowrap bg-primary text-primary-foreground" }}>
+                <Link key={t.to} to={t.to} className="px-3 py-1 rounded-full whitespace-nowrap font-mono text-muted-foreground hover:text-primary transition-colors" activeProps={{ className: "px-3 py-1 rounded-full whitespace-nowrap font-mono bg-gradient-primary text-primary-foreground shadow-soft" }}>
                   {t.no}
                 </Link>
               ))}
@@ -142,7 +142,7 @@ function RootComponent() {
         <main className="flex-1 mx-auto w-full max-w-4xl px-5 py-10">
           <Outlet />
         </main>
-        <footer className="border-t border-border text-sm text-muted-foreground">
+        <footer className="border-t border-border/60 bg-paper/50 text-sm text-muted-foreground">
           <div className="mx-auto max-w-4xl px-5 py-6 flex flex-wrap gap-x-6 gap-y-1">
             <span>Jamil Faiz</span><span className="font-mono">D121251031</span><span>Informatika A</span>
           </div>
