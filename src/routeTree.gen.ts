@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CsgRouteImport } from './routes/csg'
+import { Route as KompleksitasRouteImport } from './routes/kompleksitas'
+import { Route as TuringRouteImport } from './routes/turing'
+import { Route as UnrestrictedRouteImport } from './routes/unrestricted'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CsgRoute = CsgRouteImport.update({
+  id: '/csg',
+  path: '/csg',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KompleksitasRoute = KompleksitasRouteImport.update({
+  id: '/kompleksitas',
+  path: '/kompleksitas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TuringRoute = TuringRouteImport.update({
+  id: '/turing',
+  path: '/turing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnrestrictedRoute = UnrestrictedRouteImport.update({
+  id: '/unrestricted',
+  path: '/unrestricted',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/csg': typeof CsgRoute
+  '/kompleksitas': typeof KompleksitasRoute
+  '/turing': typeof TuringRoute
+  '/unrestricted': typeof UnrestrictedRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/csg': typeof CsgRoute
+  '/kompleksitas': typeof KompleksitasRoute
+  '/turing': typeof TuringRoute
+  '/unrestricted': typeof UnrestrictedRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/csg': typeof CsgRoute
+  '/kompleksitas': typeof KompleksitasRoute
+  '/turing': typeof TuringRoute
+  '/unrestricted': typeof UnrestrictedRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/csg' | '/kompleksitas' | '/turing' | '/unrestricted'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/csg' | '/kompleksitas' | '/turing' | '/unrestricted'
+  id: '__root__' | '/' | '/csg' | '/kompleksitas' | '/turing' | '/unrestricted'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CsgRoute: typeof CsgRoute
+  KompleksitasRoute: typeof KompleksitasRoute
+  TuringRoute: typeof TuringRoute
+  UnrestrictedRoute: typeof UnrestrictedRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/csg': {
+      id: '/csg'
+      path: '/csg'
+      fullPath: '/csg'
+      preLoaderRoute: typeof CsgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kompleksitas': {
+      id: '/kompleksitas'
+      path: '/kompleksitas'
+      fullPath: '/kompleksitas'
+      preLoaderRoute: typeof KompleksitasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/turing': {
+      id: '/turing'
+      path: '/turing'
+      fullPath: '/turing'
+      preLoaderRoute: typeof TuringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unrestricted': {
+      id: '/unrestricted'
+      path: '/unrestricted'
+      fullPath: '/unrestricted'
+      preLoaderRoute: typeof UnrestrictedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CsgRoute: CsgRoute,
+  KompleksitasRoute: KompleksitasRoute,
+  TuringRoute: TuringRoute,
+  UnrestrictedRoute: UnrestrictedRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
