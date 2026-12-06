@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep lesson video configuration in `src/lib/video.ts` and reference a Lovable Asset pointer; this gives the shared player one CDN-hosted video without storing binaries in the repository.
+- Render the complete lesson on the index route and redirect the legacy lesson URL to it; this preserves existing links without maintaining duplicate content pages.

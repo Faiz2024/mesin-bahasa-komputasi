@@ -10,7 +10,6 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import { topics } from "../components/Materi";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -83,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Teori Bahasa & Otomata — Jamil Faiz" },
-      { name: "description", content: "Penjelasan CSG, Unrestricted Grammar, Turing Machine, dan Kompleksitas Komputasi." },
+      { name: "description", content: "Materi lengkap Kompleksitas Komputasi, video penjelasan, dan kelas P, NP, NP-Hard, NP-Complete." },
       { name: "author", content: "Jamil Faiz" },
       { property: "og:title", content: "Teori Bahasa & Otomata — Jamil Faiz" },
-      { property: "og:description", content: "Penjelasan CSG, Unrestricted Grammar, Turing Machine, dan Kompleksitas Komputasi." },
+      { property: "og:description", content: "Materi lengkap Kompleksitas Komputasi, video penjelasan, dan kelas P, NP, NP-Hard, NP-Complete." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -130,13 +129,7 @@ function RootComponent() {
         <header className="sticky top-0 z-10 border-b border-border/60 bg-background/70 backdrop-blur-xl">
           <div className="mx-auto max-w-4xl px-5 py-3 flex items-center gap-4 overflow-x-auto">
             <Link to="/" className="font-display font-bold whitespace-nowrap"><span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-primary text-primary-foreground text-sm">TB</span></Link>
-            <nav className="flex gap-1 rounded-full border border-border bg-paper/70 p-1 text-sm">
-              {topics.map((t) => (
-                <Link key={t.to} to={t.to} className="px-3 py-1 rounded-full whitespace-nowrap font-mono text-muted-foreground hover:text-primary transition-colors" activeProps={{ className: "px-3 py-1 rounded-full whitespace-nowrap font-mono bg-gradient-primary text-primary-foreground shadow-soft" }}>
-                  {t.no}
-                </Link>
-              ))}
-            </nav>
+            <span className="text-sm font-semibold text-navy">Kompleksitas Komputasi</span>
           </div>
         </header>
         <main className="flex-1 mx-auto w-full max-w-4xl px-5 py-10">
