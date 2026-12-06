@@ -36,6 +36,9 @@
   --color-navy-soft: var(--navy-soft);
   --color-highlight: var(--highlight);
   --color-paper: var(--paper);
+  --color-chart-log: var(--chart-log);
+  --color-chart-quadratic: var(--chart-quadratic);
+  --color-chart-exponential: var(--chart-exponential);
 
   --shadow-soft: var(--shadow-soft);
   --shadow-glow: var(--shadow-glow);
@@ -134,6 +137,9 @@
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
+  --chart-log: oklch(0.45 0.105 174);
+  --chart-quadratic: oklch(0.48 0.13 304);
+  --chart-exponential: oklch(0.53 0.19 30);
 
   --sidebar: oklch(0.99 0.008 85);
   --sidebar-foreground: oklch(0.22 0.03 255);
@@ -177,6 +183,9 @@
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
+  --chart-log: oklch(0.8 0.12 174);
+  --chart-quadratic: oklch(0.8 0.12 304);
+  --chart-exponential: oklch(0.8 0.14 30);
   --sidebar: oklch(0.208 0.042 265.755);
   --sidebar-foreground: oklch(0.984 0.003 247.858);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -224,7 +233,7 @@
 
   h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 
   ::selection {
@@ -260,4 +269,13 @@
 @utility mask-soft {
   -webkit-mask-image: radial-gradient(70% 70% at 50% 45%, #000 35%, transparent 100%);
   mask-image: radial-gradient(70% 70% at 50% 45%, #000 35%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

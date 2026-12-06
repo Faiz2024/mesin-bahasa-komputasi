@@ -6,10 +6,10 @@ import {
   Table,
   M,
   ClassCard,
-  ClassDiagram,
   meta,
 } from "@/components/Materi";
 import { VideoPlayer } from "@/components/VideoPlayer";
+import { ClassExplorer, GrowthLab, SatLab } from "@/components/InteractiveVisuals";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -222,6 +222,7 @@ function Index() {
           seperti <M>O(2ⁿ)</M> tumbuh jauh lebih cepat; menggandakan input dari 10 menjadi 20 menaikkan
           jumlah kemungkinan dari 1.024 menjadi 1.048.576.
         </Note>
+        <GrowthLab />
       </Section>
 
       <Section id="otomata" no="03" title="Bagaimana kaitannya dengan Bahasa Formal & Otomata?">
@@ -258,7 +259,7 @@ function Index() {
           Kelas P dan NP berisi <b>masalah keputusan</b>, yaitu masalah dengan jawaban ya atau tidak. Versi
           optimasi menanyakan solusi terbaik dan perlu dibedakan dari versi keputusannya.
         </p>
-        <ClassDiagram />
+        <ClassExplorer />
         <div className="grid gap-4 sm:grid-cols-2">
           <ClassCard
             name="P"
@@ -328,6 +329,7 @@ function Index() {
           efisien, walaupun mencoba semua penugasan dapat membutuhkan <M>2ⁿ</M> kemungkinan untuk <M>n</M>{" "}
           variabel.
         </p>
+        <SatLab />
         <h3 className="pt-2 text-lg font-semibold text-navy sm:text-xl">
           NP-Hard: setidaknya sesulit semua masalah NP
         </h3>
