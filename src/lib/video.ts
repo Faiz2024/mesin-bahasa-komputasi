@@ -12,7 +12,8 @@
 import videoAsset from "@/assets/kompleksitas-komputasi-lengkap.mp4.asset.json";
 
 export const videoKind: "file" | "youtube" = "file";
-export const videoUrl = videoAsset.url;
+export const videoUrl =
+  "https://mesin-bahasa-komputasi.lovable.app/__l5e/assets-v1/b4844c75-5ec8-4f21-9a2b-b61d7ed87de4/kompleksitas-komputasi-lengkap.mp4";
 
 export const videoTitle = "Penjelasan Kompleksitas Komputasi";
 export const videoCaption =
