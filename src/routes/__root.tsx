@@ -192,7 +192,7 @@ function RootComponent() {
 
         <footer className="relative overflow-hidden border-t border-border/60 bg-gradient-navy text-primary-foreground">
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-15" />
-          <div className="relative mx-auto flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-7 text-sm">
+          <div className="relative mx-auto flex max-w-4xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-5 text-xs">
             <span className="font-display font-semibold">Jamil Faiz</span>
             <span className="font-mono text-primary-foreground/70">D121251031</span>
             <span className="text-primary-foreground/70">Informatika A</span>

@@ -10,6 +10,7 @@ import {
 } from "@/components/Materi";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { ClassExplorer, GrowthLab, SatLab } from "@/components/InteractiveVisuals";
+import { ScrollScene } from "@/components/ScrollScene";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -36,17 +37,14 @@ const identity = [
 
 function Index() {
   return (
-    <article id="top">
+    <ScrollScene>
       <header className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-navy px-6 py-12 shadow-lift sm:px-12 sm:py-16">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-25 mask-soft" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 animate-float rounded-full bg-primary/45 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 animate-float rounded-full bg-primary-glow/30 blur-3xl [animation-delay:2.5s]"
-        />
+        <div aria-hidden className="cover-grid pointer-events-none absolute -inset-y-20 inset-x-0 bg-grid opacity-25 mask-soft" />
+        <svg aria-hidden="true" viewBox="0 0 260 160" className="cover-circuit pointer-events-none absolute -right-8 top-8 w-60 text-primary-glow opacity-20 sm:right-5 sm:w-80" fill="none" stroke="currentColor">
+          <path d="M10 130H70V80H140V30H240M70 80V20H110M140 80H215V130H250" strokeWidth="1.5" />
+          <path className="circuit-signal" d="M10 130H70V80H140V30H240" strokeWidth="3" strokeDasharray="10 90" />
+          <rect x="62" y="72" width="16" height="16" /><rect x="132" y="72" width="16" height="16" /><rect x="132" y="22" width="16" height="16" /><rect x="207" y="122" width="16" height="16" />
+        </svg>
 
         <div className="relative">
           <p className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-1 font-mono text-[11px] tracking-wider text-primary-foreground/85 backdrop-blur">
@@ -70,16 +68,16 @@ function Index() {
             yang membaca bahasa formal.
           </p>
 
-          <dl className="mt-8 grid animate-fade-up gap-3 [animation-delay:260ms] sm:grid-cols-3">
+          <dl className="mt-6 flex animate-fade-up flex-wrap gap-x-5 gap-y-2 border-t border-primary-foreground/15 pt-4 [animation-delay:260ms]">
             {identity.map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 px-4 py-3 backdrop-blur transition-colors hover:border-primary-glow/45 hover:bg-primary-foreground/10"
+                className="flex min-w-0 flex-col gap-0.5"
               >
-                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary-foreground/50">
+                <dt className="font-mono text-[10px] text-primary-foreground/60">
                   {item.label}
                 </dt>
-                <dd className="mt-1 font-display text-base font-semibold text-primary-foreground">
+                <dd className="font-display text-xs font-medium text-primary-foreground/90">
                   {item.value}
                 </dd>
               </div>
@@ -108,13 +106,14 @@ function Index() {
       </header>
 
       <nav
+        data-scroll-reveal
         aria-label="Bagian halaman"
         className="mb-8 rounded-3xl border border-border/70 bg-paper/80 p-5 shadow-soft backdrop-blur-sm sm:p-6"
       >
         <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
           Bagian dalam halaman ini
         </p>
-        <ul className="grid gap-1.5 sm:grid-cols-2">
+        <ul data-scroll-group className="grid gap-1.5 sm:grid-cols-2">
           {sections.map((s) => (
             <li key={s.id}>
               <a
@@ -385,6 +384,6 @@ function Index() {
           itu mustahil.
         </p>
       </Section>
-    </article>
+    </ScrollScene>
   );
 }

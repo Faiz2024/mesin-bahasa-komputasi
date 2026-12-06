@@ -32,3 +32,4 @@ use the editor.
 - Keep lesson video configuration in `src/lib/video.ts` and reference a Lovable Asset pointer; this gives the shared player one CDN-hosted video without storing binaries in the repository.
 - Render the complete lesson on the index route and redirect the legacy lesson URL to it; this preserves existing links without maintaining duplicate content pages.
 - Keep interactive lesson visuals in a browser-safe shared component and their mathematical logic in a pure module; this allows independent validation without changing the lesson or video setup.
+- Scope scroll-driven presentation to ScrollScene with IntersectionObserver and requestAnimationFrame; this keeps repeated reveals lightweight, readable without JavaScript, and disabled for reduced-motion preferences.

@@ -4,3 +4,4 @@
 - [x] Satukan identitas, video, penjelasan lengkap, dan rangkuman dalam satu halaman utama; arahkan tautan materi lama ke halaman tersebut.
 - [x] Hilangkan keterangan "Tugas Teori Bahasa dan Otomata" dan buat tampilan lebih menarik.
 - [x] Tambahkan grafik pertumbuhan interaktif, eksplorasi kelas kompleksitas, dan simulasi verifikasi SAT.
+- [x] Kecilkan identitas serta tambahkan kemunculan berulang dan gerakan visual saat halaman digulir.

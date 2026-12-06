@@ -271,7 +271,40 @@
   mask-image: radial-gradient(70% 70% at 50% 45%, #000 35%, transparent 100%);
 }
 
+.scroll-scene {
+  --reading-progress: 0;
+  --cover-shift: 0px;
+}
+
+.scroll-scene[data-motion-ready="true"] .scroll-reveal {
+  transition: opacity 600ms ease, translate 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-scene[data-motion-ready="true"] .scroll-reveal[data-motion-state="waiting"] {
+  opacity: 0.35;
+  translate: 0 24px;
+}
+
+.scroll-scene[data-motion-ready="true"] .scroll-reveal[data-motion-state="visible"],
+.scroll-scene[data-motion-ready="true"] .scroll-reveal:focus-within {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.cover-grid { transform: translateY(var(--cover-shift)); }
+.cover-circuit { transform: translateY(calc(var(--cover-shift) * -0.5)); }
+.circuit-signal { stroke-dashoffset: calc(var(--reading-progress) * -1800); }
+.reading-trail { opacity: 0; transition: opacity 250ms ease; }
+.scroll-scene[data-scrolling="true"] .reading-trail { opacity: 1; }
+.reading-trail-fill { transform: scaleY(var(--reading-progress)); }
+.reading-trail-marker { transform: translateY(calc(var(--reading-progress) * 168px)) rotate(45deg); }
+
 @media (prefers-reduced-motion: reduce) {
+  .scroll-scene .scroll-reveal { opacity: 1 !important; translate: none !important; }
+  .cover-grid, .cover-circuit { transform: none; }
+  .circuit-signal { stroke-dashoffset: 0; }
+  .reading-trail { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

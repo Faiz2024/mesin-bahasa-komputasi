@@ -18,13 +18,13 @@ export function Section({
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent"
         />
-        <div className="mb-5 flex items-center gap-3">
+        <div data-scroll-reveal className="mb-5 flex items-center gap-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-primary font-mono text-xs font-semibold text-primary-foreground shadow-soft">
             {no}
           </span>
           <h2 className="text-xl font-bold text-navy sm:text-2xl">{title}</h2>
         </div>
-        <div className="space-y-4 text-[1.05rem] leading-relaxed">{children}</div>
+        <div data-scroll-group className="space-y-4 text-[1.05rem] leading-relaxed">{children}</div>
       </div>
     </section>
   );
@@ -110,7 +110,7 @@ export function ClassCard({
   example: string;
 }) {
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-border bg-paper p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift">
+    <div data-scroll-reveal className="group relative overflow-hidden rounded-2xl border border-border bg-paper p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift">
       <span aria-hidden className={`absolute inset-x-0 top-0 h-1 ${color}`} />
       <p className="font-display text-2xl font-bold text-navy">{name}</p>
       <p className="mt-2 text-sm leading-relaxed text-foreground/85">{definition}</p>

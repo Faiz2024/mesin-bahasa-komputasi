@@ -5,7 +5,7 @@ export function VideoPlayer() {
 
   return (
     <section id="video" className="mb-8 scroll-mt-24">
-      <figure className="relative overflow-hidden rounded-3xl border border-border/70 bg-paper/85 p-4 shadow-soft backdrop-blur-sm sm:p-5">
+      <figure data-scroll-reveal className="relative overflow-hidden rounded-3xl border border-border/70 bg-paper/85 p-4 shadow-soft backdrop-blur-sm sm:p-5">
         <div className="mb-4 flex items-center gap-3 px-1">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-primary text-primary-foreground shadow-soft">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
