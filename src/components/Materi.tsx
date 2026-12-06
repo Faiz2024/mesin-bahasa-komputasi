@@ -2,10 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 export const topics = [
-  { to: "/csg", no: "00", title: "Context Sensitive Grammar", short: "Tipe-1 & Linear Bounded Automata" },
-  { to: "/unrestricted", no: "01", title: "Unrestricted Grammar", short: "Tipe-0 & mesin pengenalnya" },
-  { to: "/turing", no: "02", title: "Turing Machine", short: "Decidable, recognizable & Turing Test" },
-  { to: "/kompleksitas", no: "03", title: "Computational Complexity", short: "P, NP, NP-Hard, NP-Complete" },
+  { to: "/kompleksitas", no: "01", title: "Computational Complexity", short: "P, NP, NP-Hard, NP-Complete" },
 ] as const;
 
 export function PageHeader({ no, title, lead }: { no: string; title: string; lead: string }) {

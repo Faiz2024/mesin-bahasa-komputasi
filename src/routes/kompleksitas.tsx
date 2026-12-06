@@ -9,7 +9,14 @@ export const Route = createFileRoute("/kompleksitas")({
 function Page() {
   return (
     <article>
-      <PageHeader no="03" title="Computational Complexity" lead="Bukan lagi 'bisakah dihitung?', melainkan 'berapa banyak sumber daya yang dibutuhkan?'." />
+      <PageHeader no="01" title="Computational Complexity" lead="Bukan lagi 'bisakah dihitung?', melainkan 'berapa banyak sumber daya yang dibutuhkan?'." />
+
+      <section className="mb-12">
+        <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-4">Video Penjelasan</h2>
+        <div className="aspect-video overflow-hidden rounded-2xl border border-border bg-secondary shadow-soft grid place-items-center text-muted-foreground">
+          Video akan segera ditambahkan.
+        </div>
+      </section>
 
       <Section q="Apa itu Kompleksitas Komputasi?">
         <p>Teori kompleksitas komputasi adalah cabang ilmu komputer yang mengelompokkan masalah berdasarkan <b>sumber daya</b> yang dibutuhkan untuk menyelesaikannya — terutama <b>waktu</b> (jumlah langkah) dan <b>ruang</b> (jumlah memori). Teori komputabilitas bertanya <i>apakah</i> masalah dapat diselesaikan; teori kompleksitas bertanya <i>seberapa efisien</i>.</p>
