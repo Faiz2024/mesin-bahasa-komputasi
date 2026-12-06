@@ -1,3 +1,3 @@
 # Roadmap
 
-- [ ] Pasang video penjelasan di halaman /kompleksitas — menunggu video 80MB masuk (pilihan: YouTube unlisted / Google Drive / bagi jadi 5 bagian)
+- [ ] Gabungkan enam bagian video sesuai urutan menjadi satu video dan pasang di halaman /kompleksitas — menunggu unggahan bagian-01 hingga bagian-06, masing-masing maksimal 20 MB.
