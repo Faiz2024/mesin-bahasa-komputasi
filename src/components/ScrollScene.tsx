@@ -21,6 +21,7 @@ export function ScrollScene({ children }: { children: ReactNode }) {
       root.style.setProperty("--reading-progress", String(progress));
       root.style.setProperty("--cover-shift", `${Math.min(window.scrollY * 0.14, 80)}px`);
       root.dataset['scrolling'] = window.scrollY > 80 ? "true" : "false";
+      character?.style.setProperty("--robot-progress", String(progress));
       const distance = window.scrollY - previousScroll;
       if (character && Math.abs(distance) > 0.5) {
         character.dataset['direction'] = distance > 0 ? "down" : "up";

@@ -8,7 +8,7 @@ export function ScrollCharacter() {
   useEffect(() => () => { clearTimeout(timerRef.current); }, []);
 
   return (
-    <div data-scroll-character data-greeting={greeting} className="scroll-character ml-auto shrink-0 lg:ml-1">
+    <div data-scroll-character data-greeting={greeting} className="scroll-character fixed right-1 z-20 sm:right-3">
       <Button variant="ghost" aria-label="Sapa robot pembaca" title="Sapa robot pembaca" className="robot-button h-12 w-12 rounded-lg p-0 hover:bg-highlight/50 [&>svg]:size-full sm:h-14 sm:w-14" onClick={() => {
         clearTimeout(timerRef.current);
         setGreeting(true);

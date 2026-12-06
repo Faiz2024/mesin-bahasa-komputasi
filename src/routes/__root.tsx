@@ -183,7 +183,6 @@ function RootComponent() {
                 </a>
               ))}
             </nav>
-            <ScrollCharacter />
           </div>
           <ScrollProgress />
         </header>
@@ -191,6 +190,8 @@ function RootComponent() {
         <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-8 sm:py-10">
           <Outlet />
         </main>
+
+        <ScrollCharacter />
 
         <footer className="relative overflow-hidden border-t border-border/60 bg-gradient-navy text-primary-foreground">
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-15" />

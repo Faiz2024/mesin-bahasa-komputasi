@@ -33,4 +33,4 @@ use the editor.
 - Render the complete lesson on the index route and redirect the legacy lesson URL to it; this preserves existing links without maintaining duplicate content pages.
 - Keep interactive lesson visuals in a browser-safe shared component and their mathematical logic in a pure module; this allows independent validation without changing the lesson or video setup.
 - Scope scroll-driven presentation to ScrollScene with IntersectionObserver and requestAnimationFrame; this keeps repeated reveals lightweight, readable without JavaScript, and disabled for reduced-motion preferences.
-- Mount the interactive vector mascot in the sticky navigation and drive its scroll state from ScrollScene; this keeps the character visible without covering lesson content or adding another scroll listener.
+- Mount the interactive vector mascot as a fixed edge overlay whose vertical position follows reading progress set by ScrollScene; this lets it travel with scrolling without adding another scroll listener.

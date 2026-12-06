@@ -300,7 +300,10 @@
 .reading-trail-fill { transform: scaleY(var(--reading-progress)); }
 .reading-trail-marker { transform: translateY(calc(var(--reading-progress) * 168px)) rotate(45deg); }
 
-.robot-illustration { overflow: visible; }
+.scroll-character { top: calc(4.5rem + var(--robot-progress, 0) * (100vh - 9rem)); transition: top 450ms cubic-bezier(.22,1,.36,1); }
+.scroll-character .robot-button { background: color-mix(in oklch, var(--background) 80%, transparent); box-shadow: var(--shadow-soft); backdrop-filter: blur(8px); }
+.scroll-character[data-direction="up"] .robot-illustration { transform: scaleX(-1); }
+.robot-illustration { overflow: visible; transition: transform 250ms ease; }
 .robot-body, .robot-head, .robot-arm, .robot-leg { transform-box: view-box; }
 .robot-body { transform-origin: 50px 80px; transition: transform 250ms ease; }
 .robot-head { transform-origin: 50px 44px; transition: transform 250ms ease; }
