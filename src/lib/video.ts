@@ -9,8 +9,10 @@
 //   videoKind = "youtube", lalu isi videoUrl dengan tautan videonya
 //   contoh: export const videoUrl = "https://youtu.be/AbCdEfGhIjK";
 
+import videoAsset from "@/assets/kompleksitas-komputasi-lengkap.mp4.asset.json";
+
 export const videoKind: "file" | "youtube" = "file";
-export const videoUrl = "";
+export const videoUrl = videoAsset.url;
 
 export const videoTitle = "Penjelasan Kompleksitas Komputasi";
 export const videoCaption =

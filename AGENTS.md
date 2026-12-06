@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep lesson video configuration in `src/lib/video.ts` and reference a Lovable Asset pointer; this gives the shared player one CDN-hosted video without storing binaries in the repository.

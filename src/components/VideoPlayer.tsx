@@ -30,8 +30,9 @@ export function VideoPlayer() {
           />
         ) : videoKind === "file" && videoUrl ? (
           <video
-            className="aspect-video w-full bg-navy"
+            className="mx-auto aspect-[9/16] max-h-[70vh] w-full bg-navy object-contain"
             src={videoUrl}
+            aria-label={videoTitle}
             controls
             playsInline
             preload="metadata"
