@@ -1,44 +1,58 @@
-import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-export const topics = [
-  { to: "/kompleksitas", no: "01", title: "Computational Complexity", short: "P, NP, NP-Hard, NP-Complete" },
-] as const;
-
-export function PageHeader({ no, title, lead }: { no: string; title: string; lead: string }) {
+export function Section({
+  id,
+  no,
+  title,
+  children,
+}: {
+  id: string;
+  no: string;
+  title: string;
+  children: ReactNode;
+}) {
   return (
-    <header className="border-b border-border pb-8 mb-10">
-      <p className="inline-flex rounded-full bg-gradient-primary px-3 py-1 font-mono text-xs text-primary-foreground shadow-soft">Materi {no}</p>
-      <h1 className="mt-4 text-4xl sm:text-5xl font-bold tracking-tight text-navy">{title}</h1>
-      <p className="mt-4 text-lg text-muted-foreground max-w-2xl">{lead}</p>
-    </header>
-  );
-}
-
-export function Section({ q, children }: { q: string; children: ReactNode }) {
-  return (
-    <section className="mb-12">
-      <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-4 flex items-start gap-3">
-        <span className="mt-1.5 h-6 w-1.5 shrink-0 rounded-full bg-gradient-primary" />
-        <span>{q}</span>
-      </h2>
-      <div className="space-y-4 leading-relaxed text-[1.05rem]">{children}</div>
+    <section id={id} className="mb-8 scroll-mt-24">
+      <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-paper/85 p-5 shadow-soft backdrop-blur-sm sm:p-8">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent"
+        />
+        <div className="mb-5 flex items-center gap-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-primary font-mono text-xs font-semibold text-primary-foreground shadow-soft">
+            {no}
+          </span>
+          <h2 className="text-xl font-bold text-navy sm:text-2xl">{title}</h2>
+        </div>
+        <div className="space-y-4 text-[1.05rem] leading-relaxed">{children}</div>
+      </div>
     </section>
   );
 }
 
-export function Formula({ children }: { children: ReactNode }) {
+export function Formula({ children, label = "rumus" }: { children: ReactNode; label?: string }) {
   return (
-    <pre className="font-mono text-sm bg-navy text-primary-foreground rounded-xl p-5 shadow-soft border border-primary/30 overflow-x-auto whitespace-pre">
-      {children}
-    </pre>
+    <div className="overflow-hidden rounded-2xl border border-primary/25 bg-gradient-navy shadow-soft">
+      <div className="flex items-center gap-1.5 px-4 pt-3.5">
+        <span className="h-2 w-2 rounded-full bg-primary-glow/70" />
+        <span className="h-2 w-2 rounded-full bg-primary/70" />
+        <span className="h-2 w-2 rounded-full bg-primary-foreground/25" />
+        <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.2em] text-primary-foreground/45">
+          {label}
+        </span>
+      </div>
+      <pre className="overflow-x-auto whitespace-pre px-4 pb-4 pt-2.5 font-mono text-sm text-primary-foreground">
+        {children}
+      </pre>
+    </div>
   );
 }
 
 export function Note({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <aside className="border border-primary/20 border-l-4 border-l-primary bg-highlight/60 rounded-xl p-4">
-      <p className="font-semibold text-primary">{title}</p>
+    <aside className="relative overflow-hidden rounded-2xl border border-primary/20 bg-highlight/50 p-4 pl-5">
+      <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-gradient-primary" />
+      <p className="font-display text-sm font-semibold text-primary">{title}</p>
       <div className="mt-1 text-foreground/90">{children}</div>
     </aside>
   );
@@ -46,15 +60,28 @@ export function Note({ title, children }: { title: string; children: ReactNode }
 
 export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-paper shadow-soft">
+    <div className="overflow-x-auto rounded-2xl border border-border bg-paper shadow-soft">
       <table className="w-full text-sm">
-        <thead className="bg-secondary">
-          <tr>{head.map((h) => <th key={h} className="text-left p-3 font-semibold text-primary">{h}</th>)}</tr>
+        <thead className="bg-gradient-navy">
+          <tr>
+            {head.map((h) => (
+              <th key={h} className="p-3.5 text-left font-display font-semibold text-primary-foreground">
+                {h}
+              </th>
+            ))}
+          </tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} className="border-t border-border align-top even:bg-muted/40 hover:bg-highlight/40 transition-colors">
-              {r.map((c, j) => <td key={j} className="p-3">{c}</td>)}
+            <tr
+              key={i}
+              className="border-t border-border align-top transition-colors even:bg-muted/45 hover:bg-highlight/60"
+            >
+              {r.map((c, j) => (
+                <td key={j} className="p-3.5">
+                  {c}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -64,28 +91,162 @@ export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
 }
 
 export function M({ children }: { children: ReactNode }) {
-  return <code className="font-mono text-[0.9em] bg-secondary text-secondary-foreground px-1.5 py-0.5 rounded-md">{children}</code>;
+  return (
+    <code className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[0.9em] text-secondary-foreground">
+      {children}
+    </code>
+  );
 }
 
-export function PrevNext({ current }: { current: string }) {
-  const i = topics.findIndex((t) => t.to === current);
-  const prev = topics[i - 1];
-  const next = topics[i + 1];
+export function ClassCard({
+  name,
+  color,
+  definition,
+  example,
+}: {
+  name: string;
+  color: string;
+  definition: string;
+  example: string;
+}) {
   return (
-    <nav className="mt-16 grid gap-4 sm:grid-cols-2 border-t border-border pt-8">
-      {prev ? (
-        <Link to={prev.to} className="rounded-2xl border border-border bg-paper p-5 shadow-soft hover:border-primary/40 hover:shadow-glow hover:-translate-y-0.5 transition-all">
-          <span className="text-xs text-muted-foreground">← Sebelumnya</span>
-          <p className="font-display text-lg text-primary">{prev.title}</p>
-        </Link>
-      ) : <span />}
-      {next ? (
-        <Link to={next.to} className="rounded-2xl border border-border bg-paper p-5 shadow-soft hover:border-primary/40 hover:shadow-glow hover:-translate-y-0.5 transition-all sm:text-right">
-          <span className="text-xs text-muted-foreground">Selanjutnya →</span>
-          <p className="font-display text-lg text-primary">{next.title}</p>
-        </Link>
-      ) : <span />}
-    </nav>
+    <div className="group relative overflow-hidden rounded-2xl border border-border bg-paper p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift">
+      <span aria-hidden className={`absolute inset-x-0 top-0 h-1 ${color}`} />
+      <p className="font-display text-2xl font-bold text-navy">{name}</p>
+      <p className="mt-2 text-sm leading-relaxed text-foreground/85">{definition}</p>
+      <p className="mt-3 border-t border-dashed border-border pt-3 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+        {example}
+      </p>
+    </div>
+  );
+}
+
+export function ClassDiagram() {
+  return (
+    <figure className="overflow-hidden rounded-2xl border border-border bg-paper p-4 shadow-soft sm:p-6">
+      <svg
+        viewBox="0 0 560 300"
+        className="mx-auto h-auto w-full max-w-xl"
+        role="img"
+        aria-label="Diagram: P berada di dalam NP, NP-Complete adalah irisan NP dengan NP-Hard"
+      >
+        <rect x="30" y="40" width="340" height="220" rx="28" fill="var(--secondary)" />
+        <rect
+          x="30"
+          y="40"
+          width="340"
+          height="220"
+          rx="28"
+          fill="none"
+          stroke="var(--primary)"
+          strokeWidth="2"
+        />
+        <rect x="250" y="80" width="280" height="180" rx="28" fill="var(--highlight)" />
+        <rect
+          x="250"
+          y="80"
+          width="280"
+          height="180"
+          rx="28"
+          fill="none"
+          stroke="var(--navy-soft)"
+          strokeWidth="2"
+        />
+        <rect
+          x="252"
+          y="82"
+          width="116"
+          height="176"
+          rx="18"
+          fill="var(--primary)"
+          fillOpacity="0.22"
+          stroke="var(--primary)"
+          strokeWidth="2"
+          strokeDasharray="6 5"
+        />
+        <rect
+          x="68"
+          y="110"
+          width="130"
+          height="110"
+          rx="20"
+          fill="var(--primary-glow)"
+          fillOpacity="0.4"
+          stroke="var(--primary)"
+          strokeWidth="2"
+        />
+        <line
+          x1="198"
+          y1="165"
+          x2="252"
+          y2="165"
+          stroke="var(--muted-foreground)"
+          strokeWidth="2"
+          strokeDasharray="5 6"
+        />
+        <text x="48" y="72" fontFamily="var(--font-display)" fontSize="20" fontWeight="700" fill="var(--navy)">
+          NP
+        </text>
+        <text
+          x="133"
+          y="172"
+          textAnchor="middle"
+          fontFamily="var(--font-display)"
+          fontSize="26"
+          fontWeight="700"
+          fill="var(--navy)"
+        >
+          P
+        </text>
+        <text
+          x="225"
+          y="158"
+          textAnchor="middle"
+          fontFamily="var(--font-mono)"
+          fontSize="16"
+          fill="var(--muted-foreground)"
+        >
+          ?
+        </text>
+        <text
+          x="310"
+          y="163"
+          textAnchor="middle"
+          fontFamily="var(--font-display)"
+          fontSize="14"
+          fontWeight="700"
+          fill="var(--primary)"
+        >
+          NP-
+        </text>
+        <text
+          x="310"
+          y="181"
+          textAnchor="middle"
+          fontFamily="var(--font-display)"
+          fontSize="14"
+          fontWeight="700"
+          fill="var(--primary)"
+        >
+          Complete
+        </text>
+        <text
+          x="450"
+          y="172"
+          textAnchor="middle"
+          fontFamily="var(--font-display)"
+          fontSize="19"
+          fontWeight="700"
+          fill="var(--navy)"
+        >
+          NP-Hard
+        </text>
+      </svg>
+      <figcaption className="mt-1 text-center text-xs text-muted-foreground">
+        <span className="font-mono">P ⊆ NP</span> — NP-Complete adalah irisan NP dengan NP-Hard. Tanda ?
+        adalah pertanyaan P = NP.
+      </figcaption>
+    </figure>
   );
 }
 

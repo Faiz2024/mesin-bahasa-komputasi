@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -75,19 +75,24 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Teori Bahasa & Otomata — Jamil Faiz" },
-      { name: "description", content: "Materi lengkap Kompleksitas Komputasi, video penjelasan, dan kelas P, NP, NP-Hard, NP-Complete." },
+      { title: "Kompleksitas Komputasi — Jamil Faiz" },
+      {
+        name: "description",
+        content:
+          "Penjelasan lengkap Kompleksitas Komputasi: pengertian, cara mengukur, kaitannya dengan bahasa formal dan otomata, serta kelas P, NP, NP-Hard, dan NP-Complete.",
+      },
       { name: "author", content: "Jamil Faiz" },
-      { property: "og:title", content: "Teori Bahasa & Otomata — Jamil Faiz" },
-      { property: "og:description", content: "Materi lengkap Kompleksitas Komputasi, video penjelasan, dan kelas P, NP, NP-Hard, NP-Complete." },
+      { property: "og:title", content: "Kompleksitas Komputasi — Jamil Faiz" },
+      {
+        property: "og:description",
+        content:
+          "Penjelasan lengkap Kompleksitas Komputasi: pengertian, cara mengukur, kaitannya dengan bahasa formal dan otomata, serta kelas P, NP, NP-Hard, dan NP-Complete.",
+      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {
@@ -95,7 +100,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -119,25 +127,81 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = document.documentElement;
+      const max = el.scrollHeight - el.clientHeight;
+      setProgress(max > 0 ? Math.min(100, (el.scrollTop / max) * 100) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <div aria-hidden className="absolute inset-x-0 bottom-0 h-0.5">
+      <div
+        className="h-full bg-gradient-primary transition-[width] duration-150 ease-out"
+        style={{ width: `${progress}%` }}
+      />
+    </div>
+  );
+}
+
+const navLinks = [
+  { href: "#video", label: "Video" },
+  { href: "#mengukur", label: "Pengukuran" },
+  { href: "#kelas", label: "Kelas P & NP" },
+];
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="min-h-screen flex flex-col">
-        <header className="sticky top-0 z-10 border-b border-border/60 bg-background/70 backdrop-blur-xl">
-          <div className="mx-auto max-w-4xl px-5 py-3 flex items-center gap-4 overflow-x-auto">
-            <Link to="/" className="font-display font-bold whitespace-nowrap"><span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-primary text-primary-foreground text-sm">TB</span></Link>
-            <span className="text-sm font-semibold text-navy">Kompleksitas Komputasi</span>
+        <header className="sticky top-0 z-10 border-b border-border/60 bg-background/85 backdrop-blur-xl">
+          <div className="mx-auto flex max-w-4xl items-center gap-3 px-5 py-3">
+            <Link to="/" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-primary font-display text-sm font-bold text-primary-foreground shadow-soft">
+              KC
+            </Link>
+            <span className="font-display text-sm font-semibold text-navy sm:text-base">
+              Kompleksitas Komputasi
+            </span>
+            <nav className="ml-auto hidden items-center gap-1 lg:flex">
+              {navLinks.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-highlight/70 hover:text-primary"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </nav>
           </div>
+          <ScrollProgress />
         </header>
-        <main className="flex-1 mx-auto w-full max-w-4xl px-5 py-10">
+
+        <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-8 sm:py-10">
           <Outlet />
         </main>
-        <footer className="border-t border-border/60 bg-paper/50 text-sm text-muted-foreground">
-          <div className="mx-auto max-w-4xl px-5 py-6 flex flex-wrap gap-x-6 gap-y-1">
-            <span>Jamil Faiz</span><span className="font-mono">D121251031</span><span>Informatika A</span>
+
+        <footer className="relative overflow-hidden border-t border-border/60 bg-gradient-navy text-primary-foreground">
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-15" />
+          <div className="relative mx-auto flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-7 text-sm">
+            <span className="font-display font-semibold">Jamil Faiz</span>
+            <span className="font-mono text-primary-foreground/70">D121251031</span>
+            <span className="text-primary-foreground/70">Informatika A</span>
+            <a
+              href="#top"
+              className="ml-auto rounded-full border border-primary-foreground/25 px-4 py-1.5 text-xs font-semibold transition-colors hover:border-primary-glow/60 hover:bg-primary-foreground/10"
+            >
+              ↑ Ke atas
+            </a>
           </div>
         </footer>
       </div>
