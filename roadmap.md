@@ -5,3 +5,4 @@
 - [x] Hilangkan keterangan "Tugas Teori Bahasa dan Otomata" dan buat tampilan lebih menarik.
 - [x] Tambahkan grafik pertumbuhan interaktif, eksplorasi kelas kompleksitas, dan simulasi verifikasi SAT.
 - [x] Kecilkan identitas serta tambahkan kemunculan berulang dan gerakan visual saat halaman digulir.
+- [x] Tambahkan karakter robot yang bereaksi terhadap arah guliran dan sapaan pengguna tanpa menutupi materi.

@@ -300,7 +300,38 @@
 .reading-trail-fill { transform: scaleY(var(--reading-progress)); }
 .reading-trail-marker { transform: translateY(calc(var(--reading-progress) * 168px)) rotate(45deg); }
 
+.robot-illustration { overflow: visible; }
+.robot-body, .robot-head, .robot-arm, .robot-leg { transform-box: view-box; }
+.robot-body { transform-origin: 50px 80px; transition: transform 250ms ease; }
+.robot-head { transform-origin: 50px 44px; transition: transform 250ms ease; }
+.robot-arm-left { transform-origin: 30px 58px; }
+.robot-arm-right { transform-origin: 70px 58px; }
+.robot-leg-left { transform-origin: 38px 75px; }
+.robot-leg-right { transform-origin: 62px 75px; }
+.robot-eyes { transition: translate 200ms ease; }
+.robot-spark { opacity: 0; transition: opacity 150ms ease; }
+.scroll-character[data-moving="true"] .robot-body { animation: robot-hop 350ms ease-in-out infinite alternate; }
+.scroll-character[data-moving="true"] .robot-arm-left,
+.scroll-character[data-moving="true"] .robot-leg-right { animation: robot-stride 350ms ease-in-out infinite alternate; }
+.scroll-character[data-moving="true"] .robot-arm-right,
+.scroll-character[data-moving="true"] .robot-leg-left { animation: robot-stride 350ms ease-in-out infinite alternate-reverse; }
+.scroll-character[data-moving="true"][data-direction="down"] .robot-head { transform: rotate(7deg); }
+.scroll-character[data-moving="true"][data-direction="up"] .robot-head { transform: rotate(-7deg); }
+.scroll-character[data-moving="true"][data-direction="down"] .robot-eyes { translate: 0 2px; }
+.scroll-character[data-moving="true"][data-direction="up"] .robot-eyes { translate: 0 -2px; }
+.scroll-character[data-greeting="true"] .robot-arm-right { animation: robot-wave 250ms ease-in-out infinite alternate; }
+.scroll-character[data-greeting="true"] .robot-body { animation: robot-hop 350ms ease-in-out infinite alternate; }
+.scroll-character[data-greeting="true"] .robot-spark { opacity: 1; }
+.scroll-character[data-greeting="true"] .robot-eye-right { ry: 1; }
+.robot-button:hover .robot-head { transform: rotate(-5deg); }
+@keyframes robot-hop { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes robot-stride { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes robot-wave { from { transform: rotate(-105deg); } to { transform: rotate(-135deg); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .scroll-character .robot-body, .scroll-character .robot-head,
+  .scroll-character .robot-arm, .scroll-character .robot-leg { animation: none !important; transform: none !important; }
+  .scroll-character .robot-eyes { translate: none; }
   .scroll-scene .scroll-reveal { opacity: 1 !important; translate: none !important; }
   .cover-grid, .cover-circuit { transform: none; }
   .circuit-signal { stroke-dashoffset: 0; }

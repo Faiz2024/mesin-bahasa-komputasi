@@ -9,6 +9,9 @@ export function ScrollScene({ children }: { children: ReactNode }) {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let observer: IntersectionObserver | undefined;
     let frame = 0;
+    let restTimer: ReturnType<typeof setTimeout> | undefined;
+    let previousScroll = window.scrollY;
+    const character = document.querySelector<HTMLElement>("[data-scroll-character]");
     const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-scroll-reveal], [data-scroll-group] > *"));
 
     const updateScroll = () => {
@@ -18,6 +21,14 @@ export function ScrollScene({ children }: { children: ReactNode }) {
       root.style.setProperty("--reading-progress", String(progress));
       root.style.setProperty("--cover-shift", `${Math.min(window.scrollY * 0.14, 80)}px`);
       root.dataset['scrolling'] = window.scrollY > 80 ? "true" : "false";
+      const distance = window.scrollY - previousScroll;
+      if (character && Math.abs(distance) > 0.5) {
+        character.dataset['direction'] = distance > 0 ? "down" : "up";
+        character.dataset['moving'] = "true";
+        clearTimeout(restTimer);
+        restTimer = setTimeout(() => { character.dataset['moving'] = "false"; }, 350);
+      }
+      previousScroll = window.scrollY;
     };
     const scheduleScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(updateScroll);
@@ -49,6 +60,8 @@ export function ScrollScene({ children }: { children: ReactNode }) {
     return () => {
       observer?.disconnect();
       window.cancelAnimationFrame(frame);
+      clearTimeout(restTimer);
+      if (character) character.dataset['moving'] = "false";
       window.removeEventListener("scroll", scheduleScroll);
       window.removeEventListener("resize", scheduleScroll);
       preference.removeEventListener("change", configureMotion);

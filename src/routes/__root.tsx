@@ -12,6 +12,7 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ScrollCharacter } from "@/components/ScrollCharacter";
 
 function NotFoundComponent() {
   return (
@@ -182,6 +183,7 @@ function RootComponent() {
                 </a>
               ))}
             </nav>
+            <ScrollCharacter />
           </div>
           <ScrollProgress />
         </header>
