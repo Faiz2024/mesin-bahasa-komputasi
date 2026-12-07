@@ -11,6 +11,8 @@ export function ScrollScene({ children }: { children: ReactNode }) {
     let frame = 0;
     let restTimer: ReturnType<typeof setTimeout> | undefined;
     let previousScroll = window.scrollY;
+    let activeTopic = "";
+    const guides = Array.from(root.querySelectorAll<HTMLElement>("[data-robot-guide]"));
     const character = document.querySelector<HTMLElement>("[data-scroll-character]");
     const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-scroll-reveal], [data-scroll-group] > *"));
 
@@ -30,7 +32,30 @@ export function ScrollScene({ children }: { children: ReactNode }) {
         restTimer = setTimeout(() => { character.dataset['moving'] = "false"; }, 350);
       }
       previousScroll = window.scrollY;
+      let nearest: HTMLElement | undefined;
+      let nearestDistance = Infinity;
+      for (const guide of guides) {
+        const rect = guide.getBoundingClientRect();
+        const visible = rect.bottom > 80 && rect.top < window.innerHeight;
+        guide.dataset['active'] = visible ? "true" : "false";
+        guide.dataset['moving'] = !preference.matches && visible && Math.abs(distance) > 0.5 ? "true" : "false";
+        guide.style.setProperty("--guide-travel", preference.matches ? "0px" : `${Math.max(-8, Math.min(8, (window.innerHeight * 0.4 - rect.top) * 0.035))}px`);
+        if (visible && Math.abs(rect.top - window.innerHeight * 0.3) < nearestDistance) {
+          nearest = guide;
+          nearestDistance = Math.abs(rect.top - window.innerHeight * 0.3);
+        }
+      }
+      const nextTopic = nearest?.dataset['robotGuide'];
+      if (nextTopic && nextTopic !== activeTopic) {
+        activeTopic = nextTopic;
+        window.dispatchEvent(new CustomEvent("robot-topic-change", { detail: nextTopic }));
+      }
+      if (Math.abs(distance) > 0.5) {
+        clearTimeout(guideTimer);
+        guideTimer = setTimeout(() => { guides.forEach((guide) => { guide.dataset['moving'] = "false"; }); }, 350);
+      }
     };
+    let guideTimer: ReturnType<typeof setTimeout> | undefined;
     const scheduleScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(updateScroll);
     };
@@ -62,6 +87,7 @@ export function ScrollScene({ children }: { children: ReactNode }) {
       observer?.disconnect();
       window.cancelAnimationFrame(frame);
       clearTimeout(restTimer);
+      clearTimeout(guideTimer);
       if (character) character.dataset['moving'] = "false";
       window.removeEventListener("scroll", scheduleScroll);
       window.removeEventListener("resize", scheduleScroll);

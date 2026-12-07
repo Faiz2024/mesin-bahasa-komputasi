@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SectionGuide } from "./SectionGuide";
 
 export function Section({
   id,
@@ -24,6 +25,7 @@ export function Section({
           </span>
           <h2 className="text-xl font-bold text-navy sm:text-2xl">{title}</h2>
         </div>
+        <SectionGuide topic={id} />
         <div data-scroll-group className="space-y-4 text-[1.05rem] leading-relaxed">{children}</div>
       </div>
     </section>
@@ -113,6 +115,7 @@ export function ClassCard({
     <div data-scroll-reveal className="group relative overflow-hidden rounded-2xl border border-border bg-paper p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift">
       <span aria-hidden className={`absolute inset-x-0 top-0 h-1 ${color}`} />
       <p className="font-display text-2xl font-bold text-navy">{name}</p>
+      <SectionGuide topic={name} />
       <p className="mt-2 text-sm leading-relaxed text-foreground/85">{definition}</p>
       <p className="mt-3 border-t border-dashed border-border pt-3 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
         {example}

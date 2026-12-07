@@ -331,7 +331,20 @@
 @keyframes robot-stride { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
 @keyframes robot-wave { from { transform: rotate(-105deg); } to { transform: rotate(-135deg); } }
 
+.robot-chat { height: min(540px, calc(100dvh - 8rem)); }
+.section-guide .guide-robot { translate: var(--guide-travel, 0px) 0; transition: translate 350ms ease; }
+.section-guide .robot-arm-right { transform: rotate(-105deg); }
+.section-guide[data-active="true"] .robot-head { transform: rotate(-5deg); }
+.section-guide[data-active="true"] .robot-spark { opacity: 1; }
+.section-guide[data-moving="true"] .robot-body { animation: robot-hop 350ms ease-in-out infinite alternate; }
+.section-guide[data-moving="true"] .robot-leg-left { animation: robot-stride 350ms ease-in-out infinite alternate; }
+.section-guide[data-moving="true"] .robot-leg-right { animation: robot-stride 350ms ease-in-out infinite alternate-reverse; }
+.section-guide[data-active="true"] .robot-arm-right { animation: robot-teach 1.8s ease-in-out infinite alternate; }
+@keyframes robot-teach { from { transform: rotate(-90deg); } to { transform: rotate(-115deg); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .section-guide .guide-robot { translate: none; }
+  .section-guide .robot-body, .section-guide .robot-head, .section-guide .robot-arm, .section-guide .robot-leg { animation: none !important; }
   .scroll-character .robot-body, .scroll-character .robot-head,
   .scroll-character .robot-arm, .scroll-character .robot-leg { animation: none !important; transform: none !important; }
   .scroll-character .robot-eyes { translate: none; }

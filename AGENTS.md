@@ -34,3 +34,5 @@ use the editor.
 - Keep interactive lesson visuals in a browser-safe shared component and their mathematical logic in a pure module; this allows independent validation without changing the lesson or video setup.
 - Scope scroll-driven presentation to ScrollScene with IntersectionObserver and requestAnimationFrame; this keeps repeated reveals lightweight, readable without JavaScript, and disabled for reduced-motion preferences.
 - Mount the interactive vector mascot as a fixed edge overlay whose vertical position follows reading progress set by ScrollScene; this lets it travel with scrolling without adding another scroll listener.
+- Reuse RobotIllustration for inline section tutors and the floating chat launcher; ScrollScene controls guide motion and topic events so no extra scroll listener is needed.
+- Keep tutor inference in a validated public server function with the Lovable AI Gateway SDK; chat history stays in component state and prompts and credentials never enter browser code.

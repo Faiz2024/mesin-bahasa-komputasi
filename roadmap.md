@@ -6,3 +6,5 @@
 - [x] Tambahkan grafik pertumbuhan interaktif, eksplorasi kelas kompleksitas, dan simulasi verifikasi SAT.
 - [x] Kecilkan identitas serta tambahkan kemunculan berulang dan gerakan visual saat halaman digulir.
 - [x] Tambahkan karakter robot yang bereaksi terhadap arah guliran dan sapaan pengguna tanpa menutupi materi.
+
+- [x] Buka percakapan AI lewat robot dan tampilkan robot pengajar yang bergerak pada setiap bagian materi.
