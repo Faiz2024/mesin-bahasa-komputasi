@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -160,6 +161,7 @@ const navLinks = [
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isCfl = useRouterState({ select: (state) => state.location.pathname === "/cfl" });
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -167,13 +169,13 @@ function RootComponent() {
         <header className="sticky top-0 z-10 border-b border-border/60 bg-background/85 backdrop-blur-xl">
           <div className="mx-auto flex max-w-4xl items-center gap-3 px-5 py-3">
             <Link to="/" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-primary font-display text-sm font-bold text-primary-foreground shadow-soft">
-              KC
+              {isCfl ? "CFL" : "KC"}
             </Link>
             <span className="font-display text-sm font-semibold text-navy sm:text-base">
-              Kompleksitas Komputasi
+              {isCfl ? "Bahasa Bebas Konteks" : "Kompleksitas Komputasi"}
             </span>
             <nav className="ml-auto hidden items-center gap-1 lg:flex">
-              {navLinks.map((l) => (
+              {!isCfl && navLinks.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
@@ -191,7 +193,7 @@ function RootComponent() {
           <Outlet />
         </main>
 
-        <ScrollCharacter />
+        {!isCfl && <ScrollCharacter />}
 
         <footer className="relative overflow-hidden border-t border-border/60 bg-gradient-navy text-primary-foreground">
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-15" />

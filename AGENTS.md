@@ -36,3 +36,6 @@ use the editor.
 - Mount the interactive vector mascot as a fixed edge overlay whose vertical position follows reading progress set by ScrollScene; this lets it travel with scrolling without adding another scroll listener.
 - Reuse RobotIllustration for inline section tutors and the floating chat launcher; ScrollScene controls guide motion and topic events so no extra scroll listener is needed.
 - Keep tutor inference in a validated public server function with the Lovable AI Gateway SDK; chat history stays in component state and prompts and credentials never enter browser code.
+- Keep the unlisted lesson as a separate noindex route without inbound navigation links; it remains accessible by URL, not access-controlled.
+- Keep CFL derivation and PDA traces in a pure browser-safe module; independent tests validate grammar behavior without requiring a rendered lesson.
+- Hide the complexity-specific tutor and navigation on the separate language lesson; this avoids presenting unrelated topic prompts.

@@ -8,3 +8,5 @@
 - [x] Tambahkan karakter robot yang bereaksi terhadap arah guliran dan sapaan pengguna tanpa menutupi materi.
 
 - [x] Buka percakapan AI lewat robot dan tampilkan robot pengajar yang bergerak pada setiap bagian materi.
+
+- [x] Buat halaman CFL di /cfl berdasarkan lampiran, tanpa tautan dari halaman utama, lalu periksa akses langsung.

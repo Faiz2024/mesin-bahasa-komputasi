@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CflRouteImport } from './routes/cfl'
 import { Route as KompleksitasRouteImport } from './routes/kompleksitas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CflRoute = CflRouteImport.update({
+  id: '/cfl',
+  path: '/cfl',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KompleksitasRoute = KompleksitasRouteImport.update({
@@ -25,27 +31,31 @@ const KompleksitasRoute = KompleksitasRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cfl': typeof CflRoute
   '/kompleksitas': typeof KompleksitasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cfl': typeof CflRoute
   '/kompleksitas': typeof KompleksitasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cfl': typeof CflRoute
   '/kompleksitas': typeof KompleksitasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/kompleksitas'
+  fullPaths: '/' | '/cfl' | '/kompleksitas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/kompleksitas'
-  id: '__root__' | '/' | '/kompleksitas'
+  to: '/' | '/cfl' | '/kompleksitas'
+  id: '__root__' | '/' | '/cfl' | '/kompleksitas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CflRoute: typeof CflRoute
   KompleksitasRoute: typeof KompleksitasRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cfl': {
+      id: '/cfl'
+      path: '/cfl'
+      fullPath: '/cfl'
+      preLoaderRoute: typeof CflRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kompleksitas': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CflRoute: CflRoute,
   KompleksitasRoute: KompleksitasRoute,
 }
 export const routeTree = rootRouteImport
