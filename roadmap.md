@@ -10,3 +10,4 @@
 - [x] Buka percakapan AI lewat robot dan tampilkan robot pengajar yang bergerak pada setiap bagian materi.
 
 - [x] Buat halaman CFL di /cfl berdasarkan lampiran, tanpa tautan dari halaman utama, lalu periksa akses langsung.
+- [x] Pisahkan materi CFL di /cfl dan pemanfaatan Teori Bahasa Formal & Otomata di /pemanfaatan sebagai direct link terpisah tanpa label tugas.

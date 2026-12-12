@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CflRouteImport } from './routes/cfl'
 import { Route as KompleksitasRouteImport } from './routes/kompleksitas'
+import { Route as PemanfaatanRouteImport } from './routes/pemanfaatan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const KompleksitasRoute = KompleksitasRouteImport.update({
   path: '/kompleksitas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PemanfaatanRoute = PemanfaatanRouteImport.update({
+  id: '/pemanfaatan',
+  path: '/pemanfaatan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cfl': typeof CflRoute
   '/kompleksitas': typeof KompleksitasRoute
+  '/pemanfaatan': typeof PemanfaatanRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cfl': typeof CflRoute
   '/kompleksitas': typeof KompleksitasRoute
+  '/pemanfaatan': typeof PemanfaatanRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cfl': typeof CflRoute
   '/kompleksitas': typeof KompleksitasRoute
+  '/pemanfaatan': typeof PemanfaatanRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cfl' | '/kompleksitas'
+  fullPaths: '/' | '/cfl' | '/kompleksitas' | '/pemanfaatan'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cfl' | '/kompleksitas'
-  id: '__root__' | '/' | '/cfl' | '/kompleksitas'
+  to: '/' | '/cfl' | '/kompleksitas' | '/pemanfaatan'
+  id: '__root__' | '/' | '/cfl' | '/kompleksitas' | '/pemanfaatan'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CflRoute: typeof CflRoute
   KompleksitasRoute: typeof KompleksitasRoute
+  PemanfaatanRoute: typeof PemanfaatanRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KompleksitasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pemanfaatan': {
+      id: '/pemanfaatan'
+      path: '/pemanfaatan'
+      fullPath: '/pemanfaatan'
+      preLoaderRoute: typeof PemanfaatanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CflRoute: CflRoute,
   KompleksitasRoute: KompleksitasRoute,
+  PemanfaatanRoute: PemanfaatanRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

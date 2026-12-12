@@ -6,7 +6,7 @@ import { ScrollScene } from "@/components/ScrollScene";
 
 export const Route = createFileRoute("/cfl")({
   head: () => {
-    const page = meta("Context-Free Language — Bahasa Bebas Konteks | Jamil Faiz", "Materi bahasa bebas konteks: hierarki Chomsky, grammar, derivasi, mesin pushdown automata, contoh, dan pemanfaatan Teori Bahasa Formal dan Otomata.");
+    const page = meta("Context-Free Language — Bahasa Bebas Konteks | Jamil Faiz", "Materi bahasa bebas konteks: hierarki Chomsky, alasan CFL diperlukan, grammar dan derivasi, mesin pushdown automata, serta contoh bahasa bebas konteks.");
     return { meta: [...page.meta, { name: "robots", content: "noindex, nofollow" }] };
   },
   component: CflPage,
@@ -71,15 +71,6 @@ function CflPage() {
       <p>Di sini E menyatakan ekspresi, T menyatakan term, dan F menyatakan faktor. Grammar menghasilkan <M>id + id × id</M> dengan perkalian berada di dalam term, sehingga mempunyai prioritas lebih tinggi daripada penjumlahan.</p>
     </LessonSection>
 
-    <LessonSection id="pemanfaatan-cfl" no="06" title="Pemanfaatan Teori Bahasa Formal & Otomata">
-      <h3 className="text-lg font-semibold text-navy">Compiler dan interpreter</h3>
-      <p>Finite automata membantu analisis leksikal: mengenali token seperti identifier, angka, dan operator. CFG membantu analisis sintaksis: menyusun token menjadi pohon struktur program. Parser seperti LL atau LR bekerja pada kelas grammar yang sesuai; tidak semua CFG dapat langsung digunakan oleh setiap jenis parser.</p>
-      <h3 className="text-lg font-semibold text-navy">Dokumen dan struktur bersarang</h3>
-      <p>Stack membantu memeriksa pasangan tanda kurung dan struktur bersarang dalam format data. Grammar menjelaskan bentuk struktur, sementara aturan tambahan memeriksa batasan yang tidak cukup dinyatakan oleh CFG, misalnya kecocokan nama tag yang sebarang atau jenis nilai.</p>
-      <h3 className="text-lg font-semibold text-navy">Pemodelan bahasa manusia</h3>
-      <p>Grammar formal dapat memodelkan sebagian struktur kalimat: <M>Kalimat → FrasaNomina FrasaVerba</M>, <M>FrasaNomina → Nama</M>, dan <M>FrasaVerba → Verba FrasaNomina</M>. Dengan Nama → Jamil | buku dan Verba → membaca, grammar menghasilkan “Jamil membaca buku”. Ini contoh sederhana, bukan deskripsi lengkap tata bahasa Indonesia.</p>
-      <p>Struktur sintaksis berbeda dari makna. Bahasa manusia juga melibatkan kesesuaian unsur, ambiguitas, konteks, dan pengetahuan dunia, sehingga CFG saja tidak cukup untuk seluruh aspek bahasa alami.</p>
-      <Note title="Inti yang perlu diingat">CFL adalah kelas bahasa tipe 2; CFG menghasilkan string dengan satu nonterminal di sisi kiri aturan; PDA nondeterministik mengenalinya menggunakan stack. Konsep ini menjadi dasar memahami rekursi, parsing, dan struktur bersarang.</Note>
-    </LessonSection>
+    <Note title="Rangkuman">CFL adalah kelas bahasa tipe 2 dalam hierarki Chomsky. Grammar menjelaskan cara membentuk string; PDA nondeterministik menjelaskan cara mengenalinya menggunakan stack. Keduanya memberikan dua sudut pandang terhadap kelas bahasa yang sama.</Note>
   </ScrollScene>;
 }
